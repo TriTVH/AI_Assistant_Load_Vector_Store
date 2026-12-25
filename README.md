@@ -9,19 +9,13 @@ You need Docker and an OpenAI API key.
 ```bash
 git clone https://github.com/TriTVH/AI_Assistant_Load_Vector_Store.git
 cd AI_Assistant_Load_Vector_Store
-docker build -t main.py .
-```
-
-## Run locally
-
-```bash
-docker run --rm -e API_KEY=sk-... main.py
+docker build -t opti-sync .
 ```
 
 The job runs once and exits with code 0. To keep the sync state between runs, so unchanged articles are skipped, add a volume:
 
 ```bash
-docker run --rm -e API_KEY=sk-... -v opti-data:/app/data main.py
+docker run --rm --env-file .env -v opti-data:/app/data opti-sync
 ```
 
 Without Docker (Python 3.12): `pip install -r requirements.txt`, set the `API_KEY` environment variable, then run `python main.py`.
