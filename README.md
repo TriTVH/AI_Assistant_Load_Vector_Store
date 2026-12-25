@@ -45,7 +45,7 @@ Static chunks of **512 tokens** with a **64-token overlap** (12.5%).
 
 The job runs once per day on Railway as a cron job. A volume mounted at `/app/data` keeps the sync state between runs.
 
-**Logs:** [Daily job logs](TODO_ADD_LOG_LINK)
+**Logs:** [Daily job logs](https://gist.github.com/TriTVH/970acbdcd77d5f73d18eb5935c3c6f5f) (updated after every run; earlier runs are under "Revisions")
 
 ## Sample answer
 
