@@ -7,7 +7,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY main.py .
 
-RUN mkdir -p /app/data
-VOLUME ["/app/data"]
-
 CMD ["python", "main.py"]
