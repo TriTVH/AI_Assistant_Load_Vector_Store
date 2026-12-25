@@ -20,7 +20,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import io
-from venv import logger
 import requests
 from bs4 import BeautifulSoup
 from markdownify import MarkdownConverter
@@ -36,6 +35,8 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[logging.StreamHandler(sys.stdout), logging.StreamHandler(log_buffer)],
 )
+logger = logging.getLogger("opti-kb-sync")
+
 
 def publish_log() -> None:
     """Publish the log of this run to a public Gist, if it is configured."""
