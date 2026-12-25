@@ -83,7 +83,7 @@ UNWANTED_SELECTORS = [
 
 # OpenAI API
 OPENAI_API_KEY = os.environ.get("API_KEY", "").strip()
-STORE_DISPLAY_NAME = "optisigns-vector-store_v6"
+STORE_DISPLAY_NAME = "optisigns-vector-store_v8"
 BASE_API = "https://api.openai.com/v1"
 HEADERS = {
     "Authorization": f"Bearer {OPENAI_API_KEY}",
