@@ -19,6 +19,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import io
+from venv import logger
 import requests
 from bs4 import BeautifulSoup
 from markdownify import MarkdownConverter
@@ -27,12 +29,30 @@ from markdownify import MarkdownConverter
 # Logging
 # ============================================================
 
+log_buffer = io.StringIO()
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],
+    handlers=[logging.StreamHandler(sys.stdout), logging.StreamHandler(log_buffer)],
 )
-logger = logging.getLogger("opti-kb-sync")
+
+def publish_log() -> None:
+    """Publish the log of this run to a public Gist, if it is configured."""
+    gist_id = os.environ.get("GIST_ID", "").strip()
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not gist_id or not token:
+        return
+    try:
+        resp = requests.patch(
+            f"https://api.github.com/gists/{gist_id}",
+            headers={"Authorization": f"Bearer {token}"},
+            json={"files": {"daily-job-log.txt": {"content": log_buffer.getvalue()}}},
+            timeout=30,
+        )
+        resp.raise_for_status()
+    except requests.RequestException as exc:
+        logger.warning("Could not publish the log: %s", exc)
 
 # ============================================================
 # Config
@@ -876,4 +896,10 @@ def main() -> int:
     return 0
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        exit_code = main()
+    except Exception:
+        logger.exception("Unexpected error")
+        exit_code = 1
+    publish_log()
+    sys.exit(exit_code)
